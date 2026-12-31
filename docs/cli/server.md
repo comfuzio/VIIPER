@@ -73,7 +73,7 @@ Time before auto-cleanup occurs when a device handler has no active connection.
 
 Automatically attach newly added devices to a local USBIP client on the same host (localhost only). This is a convenience feature; attachment failures (tool not found, error exit) are logged but do not abort device creation.
 
-VIIPER expects the USBIP command-line tool to be in the PATH (should be by default) (`usbip` on Linux, `usbip.exe` on Windows). If it is missing, auto-attach will simply log an error.
+On Linux, VIIPER attaches through the `vhci-hcd` kernel module and needs write access to `/sys/devices/platform/vhci_hcd.0/attach`. On Windows, it expects `usbip.exe` in the PATH (should be by default).
 
 **Default:** `true`  
 **Environment Variable:** `VIIPER_API_AUTO_ATTACH_LOCAL_CLIENT`

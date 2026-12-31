@@ -218,15 +218,10 @@ viiper server --usb.addr=:3241 --api.addr=:3242
 
 VIIPER will check prerequisites at startup when auto-attach is enabled and log warnings if requirements are missing.
 
-**Linux - USBIP tool not found:**
+**Linux - No permission to attach:**
 
-```bash
-# Ubuntu/Debian
-sudo apt install linux-tools-generic
-
-# Arch Linux
-sudo pacman -S usbip
-```
+Run VIIPER with `sudo`, or allow your user to write to `/sys/devices/platform/vhci_hcd.0/attach`.
+Whoever may write to it can attach any USB device, including a keyboard.
 
 **Linux - Kernel module not loaded:**
 
